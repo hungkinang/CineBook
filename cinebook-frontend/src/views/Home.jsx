@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { api } from '../api/client'
+import { useHealthController } from '../controllers/useHealthController'
 
 const messages = {
   pending: 'Đang kiểm tra kết nối…',
@@ -8,19 +7,7 @@ const messages = {
 }
 
 export default function Home() {
-  const [status, setStatus] = useState('pending')
-  useEffect(() => {
-    if (status !== 'pending') return
-    const controller = new AbortController()
-    api.get('/health', { signal: controller.signal })
-      .then(({ data }) => {
-        if (!controller.signal.aborted) {
-          setStatus(data.service === 'cinebook-backend' && data.status === 'UP' ? 'ready' : 'offline')
-        }
-      })
-      .catch(() => { if (!controller.signal.aborted) setStatus('offline') })
-    return () => controller.abort()
-  }, [status])
+  const { status, retry } = useHealthController()
 
   return (
     <main className="container min-vh-100 d-grid align-items-center py-5">
@@ -30,7 +17,7 @@ export default function Home() {
           <h1 className="display-3 fw-bold my-3">CineBook</h1>
           <p role="status" className={status}>{messages[status]}</p>
           <button className="btn btn-dark rounded-pill px-4 mt-2"
-            disabled={status === 'pending'} onClick={() => setStatus('pending')}>
+            disabled={status === 'pending'} onClick={retry}>
             Kiểm tra lại
           </button>
         </section>
