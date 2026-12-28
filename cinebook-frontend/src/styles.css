@@ -1,0 +1,8 @@
+body { background: radial-gradient(ellipse at top, #343447, #10101b 75%); }
+.ticket { width: min(100%, 660px); background: #fff7e7; color: #181824; overflow: hidden; }
+.ticket small { letter-spacing: .16em; }
+.ticket h1 { letter-spacing: -.06em; }
+.stub { place-items: center; background: #ff795e; min-width: 22%; border-left: 2px dashed #181824; font: bold 3rem monospace; }
+.ticket p::before { content: ''; display: inline-block; width: .65rem; height: .65rem; margin-right: .6rem; border-radius: 50%; background: #bd8121; }
+.ticket .ready::before { background: #108153; }
+.ticket .offline::before { background: #bd382a; }
