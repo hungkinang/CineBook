@@ -68,3 +68,14 @@ Tạo cơ sở dữ liệu `cinebook`, sau đó chỉnh `cinebook-backend/.env` 
 ## Triển khai frontend
 
 Phục vụ nội dung thư mục `cinebook-frontend/dist/` bằng máy chủ web. Cấu hình máy chủ chuyển tiếp các yêu cầu `/api/` đến backend và trả về `index.html` cho các tuyến giao diện của React Router. Giữ khóa bí mật và mật khẩu ở backend vì người dùng có thể xem mã frontend trên trình duyệt.
+
+
+## Sơ đồ hệ thống
+
+### Sơ đồ cơ sở dữ liệu (ERD)
+
+[![ERD CineBook gồm 21 bảng và các quan hệ giữa chúng](./docs/image/erd.png)](./docs/image/erd.png)
+
+### Sơ đồ hoạt động đặt vé trực tuyến
+
+[![Quy trình chọn ghế, giữ ghế trong 5 phút, thanh toán và nhận vé có mã vạch qua email](./docs/image/dat-ve.png)](./docs/image/dat-ve.png)
